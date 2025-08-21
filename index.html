@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Eletricista – Gabriel Menezes</title>
+
+  <!-- Cor da barra do navegador e do app -->
+  <meta name="theme-color" content="#0d1b2a" />
+
+  <!-- Manifest PWA -->
+  <link rel="manifest" href="manifest.webmanifest" />
+
+  <!-- Ícones (Apple/Android) -->
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="icon" type="image/png" href="icons/icon-192.png" />
+
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --bg:#0d1b2a; --panel:#1b263b; --ink:#fff;
+      --muted:#c9d6e6; --brand:#fca311; --panel-2:#14213d;
+    }
+    html,body{height:100%}
+    body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,"Helvetica Neue",Arial;
+         background:linear-gradient(135deg,#0d1b2a,#1b263b,#23374d); color:var(--ink)}
+    .app{max-width:960px;margin:auto;padding:18px}
+    header{display:grid;gap:12px;justify-items:center;margin-bottom:16px}
+    header .brand{
+      width:min(560px,100%); aspect-ratio:16/9; border-radius:16px; overflow:hidden;
+      background:#0b0f17; box-shadow:0 12px 40px rgba(0,0,0,.45);
+      display:grid; place-items:center;
+    }
+    header .brand img{width:100%; height:100%; object-fit:cover}
+    h1{font-size:clamp(20px,4vw,28px); color:var(--brand); letter-spacing:.3px}
+    .tagline{color:var(--muted); text-align:center}
+
+    .card{
+      background:var(--panel); border-radius:18px; padding:18px;
+      box-shadow:0 10px 30px rgba(0,0,0,.35); margin:14px 0;
+    }
+
+    .grid{display:grid; gap:14px}
+    @media (min-width:880px){ .grid{grid-template-columns:1fr 1fr} }
+
+    .services ul{list-style:none; display:grid; gap:10px}
+    .services li{background:rgba(255,255,255,.03); padding:10px 12px; border-radius:10px}
+    .services li::before{content:"⚡ "; color:var(--brand)}
+
+    form label{font-weight:600; margin-top:10px; display:block}
+    input,select,textarea{
+      width:100%; margin-top:6px; padding:12px 12px; border-radius:12px; border:0;
+      background:#415a77; color:var(--ink); font-size:15px
+    }
+    textarea{min-height:120px; resize:vertical}
+    input::placeholder,textarea::placeholder{color:#e6edf6aa}
+    input:focus,select:focus,textarea:focus{outline:2px solid var(--brand)}
+
+    .row{display:grid; gap:10px}
+    @media (min-width:560px){ .row{grid-template-columns:1fr 1fr} }
+
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:8px;
+      background:var(--brand); color:#000; padding:12px 18px; border-radius:12px;
+      font-weight:700; border:0; cursor:pointer; width:100%; margin-top:14px;
+      transition:.25s transform,.25s filter;
+    }
+    .btn:hover{filter:brightness(1.05); transform:translateY(-2px)}
+    .ghost{background:var(--panel-2); color:#fff}
+
+    .social{display:flex; gap:10px; flex-wrap:wrap}
+    .social a{flex:1 1 220px; text-decoration:none}
+    .toast{
+      position:fixed; left:50%; transform:translateX(-50%);
+      bottom:18px; background:#0f1725; color:#e6edf6;
+      border:1px solid #2b3b55; padding:10px 14px; border-radius:12px;
+      box-shadow:0 10px 30px rgba(0,0,0,.4); display:none; z-index:50
+    }
+    footer{opacity:.8; text-align:center; padding:26px 6px}
+    .install-wrap{display:flex; gap:10px; flex-wrap:wrap}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <!-- Coloque seu banner nesta pasta e nomeie como banner.jpg -->
+      <div class="brand">
+        <img src="./photo_2025-08-20_16-43-57.jpg" alt="Eletricista Gabriel Menezes – Banner" />
+      </div>
+      <h1>Gabriel Menezes • Eletricista Instalador</h1>
+      <p class="tagline">Residencial • Predial • Comercial • Atendimento rápido e seguro</p>
+
+      <p></p>⚡️ Serviços de Instalações Elétricas com Qualidade e Segurança! ⚡️</p>
+
+      <p>Você sabia que uma instalação elétrica bem feita evita riscos e garante mais economia de energia?</p>
+      <p>Sou Eletricista Instalador Residencial, Predial e Comercial, especializado em:</p>
+      
+      <br>🔌 Instalações e manutenções elétricas</br>
+      <br>💡 Troca e modernização de fiação</br>
+      <br>🏠 Projetos elétricos residenciais e prediais</br>
+      <br>⚙️ Montagem de quadros de distribuição</br>
+      <br>🔧 Instalação de tomadas, disjuntores e iluminação Etc...</br>
+      
+      <p>👉 Profissional capacitado para garantir segurança, eficiência e qualidade no seu ambiente.</p>
+      
+      <p>Entre em contato e solicite um orçamento sem compromisso! 📲⚡️</p>
+
+
+      <!-- Controles de instalação PWA -->
+      
+    </header>
+
+    <section class="grid">
+      <!-- Serviços -->
+      <div class="card services">
+        <h2 style="margin-bottom:10px">Serviços</h2>
+        <ul>
+          <li>Instalações elétricas completas (padrão, disjuntores, aterramento)</li>
+          <li>Quadro de distribuição e ampliação de circuitos</li>
+          <li>Iluminação, tomadas, spots, sensores e fotocélulas</li>
+          <li>Automação residencial básica e CFTV</li>
+          <li>Correção de falhas, curtos e sobrecarga</li>
+          <li>Laudos, manutenção preventiva e corretiva</li>
+          <li>Instalação de chuveiro</li>
+          <li>Instalação de ventilador de Teto</li>
+          <li>Instalação câmeras Wireless e acabo.</li>
+          <li>Todo tipo de Instalação e Manutenção...</li>
+        </ul>
+      </div>
+
+      <!-- Formulário -->
+      <div class="card">
+        <h2 style="margin-bottom:10px">📋 Relate seu Problema</h2>
+        <form id="formOrcamento" autocomplete="on">
+          <div class="row">
+            <div>
+              <label for="nome">Nome completo</label>
+              <input id="nome" name="nome" type="text" placeholder="Seu nome" required />
+            </div>
+            <div>
+              <label for="telefone">Telefone / WhatsApp</label>
+              <input id="telefone" name="telefone" type="tel" inputmode="tel" placeholder="(DDD) 99999-9999" required />
+            </div>
+          </div>
+
+          <label for="endereco">Endereço</label>
+          <input id="endereco" name="endereco" type="text" placeholder="Rua, Nº, Bairro, Cidade" required />
+
+          <div class="row">
+            <div>
+              <label for="tipo">Tipo de serviço</label>
+              <select id="tipo" name="tipo" required>
+                <option value="">Selecione…</option>
+                <option>Instalação Residencial</option>
+                <option>Instalação Predial</option>
+                <option>Instalação Comercial</option>
+                <option>Quadro de Distribuição</option>
+                <option>Padrão de Entrada</option>
+                <option>Manutenção</option>
+                <option>Outro</option>
+              </select>
+            </div>
+            <div>
+              <label for="prioridade">Urgência</label>
+              <select id="prioridade" name="prioridade" required>
+                <option>Baixa</option>
+                <option>Média</option>
+                <option>Alta</option>
+                <option>Emergência</option>
+              </select>
+            </div>
+          </div>
+
+          <label for="disponibilidade">Melhor horário para visita</label>
+          <input id="disponibilidade" name="disponibilidade" type="text" placeholder="Ex.: Hoje à tarde, amanhã de manhã" />
+
+          <label for="descricao">Descrição detalhada</label>
+          <textarea id="descricao" name="descricao" placeholder="Explique o problema, há quanto tempo ocorre, disjuntores que desarmam, locais afetados…"></textarea>
+
+          <button class="btn" type="submit">📨 Enviar Pedido de Orçamento</button>
+          <button class="btn ghost" type="button" id="btnLimpar">🧹 Limpar</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Redes -->
+    <section class="card">
+      <h2 style="margin-bottom:12px">🌐 Redes sociais</h2>
+      <div class="social">
+        <a class="btn ghost" href="https://www.facebook.com/profile.php?id=100064164423369" target="_blank" rel="noopener"> Facebook</a>
+        <a class="btn ghost" href="https://www.instagram.com/gn.eletricista.cftv.3.7?igsh=anVsaGhyNnNheDZi" target="_blank" rel="noopener"> Instagram</a>
+      </div>
+    </section>
+
+    <footer>© 2025 Gabriel Menezes • Eletricista Instalador</footer>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ——— util de toast ———
+    const toast = (msg) => {
+      const el = document.getElementById('toast');
+      el.textContent = msg; el.style.display = 'block';
+      setTimeout(()=> el.style.display='none', 3000);
+    };
+
+    // ——— WhatsApp message builder ———
+    function montarMensagem(data){
+      return [
+        "Olá, Gabriel! Preciso de orçamento:",
+        `• Nome: ${data.nome}`,
+        `• Telefone: ${data.telefone}`,
+        `• Endereço: ${data.endereco}`,
+        `• Tipo: ${data.tipo}`,
+        `• Urgência: ${data.prioridade}`,
+        data.disponibilidade ? `• Melhor horário: ${data.disponibilidade}` : "",
+        "• Descrição:",
+        data.descricao || "(não informado)"
+      ].filter(Boolean).join("\n");
+    }
+
+    function abrirWhatsApp(texto){
+      const url = `https://wa.me/5513996756517?text=${encodeURIComponent(texto)}`;
+      window.open(url, '_blank');
+    }
+
+    // ——— fila offline (localStorage) ———
+    const KEY = 'filaOrcamentos';
+    const getFila = () => JSON.parse(localStorage.getItem(KEY) || '[]');
+    const setFila = (arr) => localStorage.setItem(KEY, JSON.stringify(arr));
+
+    function processarFila(){
+      if(!navigator.onLine) return;
+      const fila = getFila();
+      if(fila.length){
+        const item = fila.shift();
+        setFila(fila);
+        abrirWhatsApp(montarMensagem(item));
+        toast("🟢 Enviando orçamento pendente…");
+      }
+    }
+    window.addEventListener('online', processarFila);
+
+    // ——— submit do formulário ———
+    const form = document.getElementById('formOrcamento');
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form).entries());
+      const texto = montarMensagem(data);
+
+      if(navigator.onLine){
+        abrirWhatsApp(texto);
+        toast("✅ Orçamento enviado pelo WhatsApp.");
+      }else{
+        const fila = getFila(); fila.push(data); setFila(fila);
+        toast("📶 Sem internet: orçamento salvo e será enviado quando voltar.");
+      }
+      form.reset();
+    });
+
+    document.getElementById('btnLimpar').onclick = () => form.reset();
+
+    // ——— PWA: registrar service worker ———
+    if ('serviceWorker' in navigator){
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('service-worker.js')
+          .then(()=>console.log('SW registrado'))
+          .catch(console.error);
+      });
+    }
+
+    // ——— PWA: botão instalar ———
+    let deferredPrompt;
+    const btnInstall = document.getElementById('btnInstall');
+    window.addEventListener('beforeinstallprompt', (e)=>{
+      e.preventDefault();
+      deferredPrompt = e;
+      btnInstall.hidden = false;
+    });
+    btnInstall.addEventListener('click', async ()=>{
+      if(!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      btnInstall.hidden = true;
+    });
+    window.addEventListener('appinstalled', ()=> toast('📲 App instalado!'));
+  </script>
+</body>
+</html>
